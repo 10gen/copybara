@@ -16,7 +16,7 @@ ARG BAZEL_VERSION=:7.3.2
 
 # Set up buildtools required
 FROM golang:latest AS buildtools
-RUN go install github.com/bazelbuild/buildtools/buildozer@latest github.com/bazelbuild/buildtools/buildifier@latest
+RUN go install github.com/bazelbuild/buildtools/buildozer@latest github.com/bazelbuild/buildtools/buildozer@v0.0.0-20251106124304-82ab6333f5ca
 
 # Set up bazel env
 FROM gcr.io/bazel-public/bazel${BAZEL_VERSION} AS build
@@ -30,7 +30,7 @@ RUN apt-get update && \
 USER ubuntu
 
 WORKDIR /home/ubuntu/
-COPY . . 
+COPY . .
 
 RUN bazel build //java/com/google/copybara:copybara_deploy.jar --java_language_version=21 --tool_java_language_version=21 --java_runtime_version=remotejdk_21
 
