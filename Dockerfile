@@ -16,7 +16,8 @@ ARG BAZEL_VERSION=:7.3.2
 
 # Set up buildtools required
 FROM golang:latest AS buildtools
-RUN go install github.com/bazelbuild/buildtools/buildozer@latest github.com/bazelbuild/buildtools/buildozer@v0.0.0-20251106124304-82ab6333f5ca
+RUN go install github.com/bazelbuild/buildtools/buildozer@v0.0.0-20251106124304-82ab6333f5ca
+RUN go install github.com/bazelbuild/buildtools/buildozer@v0.0.0-20251106124304-82ab6333f5ca
 
 # Set up bazel env
 FROM gcr.io/bazel-public/bazel${BAZEL_VERSION} AS build
